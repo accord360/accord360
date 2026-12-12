@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs>
+  <radialGradient id="ambient">
+    <stop stop-color="#305bf5" stop-opacity=".54"/><stop offset=".55" stop-color="#305bf5" stop-opacity=".18"/><stop offset="1" stop-color="#10264a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1"/></radialGradient>
+  <mask id="edge"><ellipse cx="450" cy="300" rx="450" ry="300" fill="url(#fade)"/></mask>
+  <pattern id="grid" width="100" height="52" patternUnits="userSpaceOnUse">
+    <path d="M0 26 50 0 100 26 50 52Z" stroke="#7297ff" stroke-width=".7" opacity=".26" fill="none"/>
+    <circle cx="50" r="1.7" fill="#b6d6ff" opacity=".65"/>
+    <circle cx="50" cy="52" r="1.7" fill="#b6d6ff" opacity=".65"/>
+  </pattern>
+  <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="17"/></filter>
+  <linearGradient id="side">
+    <stop stop-color="#7297ff"/><stop offset=".04" stop-color="#16439b"/><stop offset=".15" stop-color="#10264a"/>
+    <stop offset=".38" stop-color="#2254dc"/><stop offset=".46" stop-color="#659aff"/><stop offset=".495" stop-color="#dbf2ff"/>
+    <stop offset=".52" stop-color="#699bff"/><stop offset=".57" stop-color="#204ac9"/><stop offset=".78" stop-color="#091e42"/>
+    <stop offset=".91" stop-color="#143579"/><stop offset=".96" stop-color="#2452de"/><stop offset="1" stop-color="#b6d6ff"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".25" y2="1">
+    <stop stop-color="#7297ff"/><stop offset=".23" stop-color="#315ee4"/><stop offset=".55" stop-color="#153eb4"/><stop offset=".85" stop-color="#305bf5"/><stop offset="1" stop-color="#6698ff"/>
+  </linearGradient>
+  <linearGradient id="light">
+    <stop stop-color="#fff"/><stop offset=".19" stop-color="#7297ff"/><stop offset=".35" stop-color="#d7efff"/>
+    <stop offset=".49" stop-color="white"/><stop offset=".68" stop-color="#b6d6ff"/><stop offset=".86" stop-color="#4877ff"/><stop offset="1" stop-color="white"/>
+  </linearGradient>
+  <radialGradient id="core">
+    <stop stop-color="#fff"/><stop offset=".55" stop-color="#9cfff6"/><stop offset=".77" stop-color="#22dfcc"/><stop offset="1" stop-color="#00bba6" stop-opacity="0"/>
+  </radialGradient>
+  <path id="face" d="M-181-13 -26-94Q0-107 26-94L181-13Q206 0 181 13L26 94Q0 107-26 94L-181 13Q-206 0-181-13Z"/>
+  <path id="rim" d="M-193.5 0Q-193.5 6.5-181 13L-26 94Q0 107 26 94L181 13Q193.5 6.5 193.5 0"/>
+  <g id="plate">
+    <use href="#rim" y="27" fill="none" stroke="#497fff" stroke-width="9" filter="url(#blur)"/>
+    <path d="M-193.5 0V27Q-193.5 33.5-181 40L-26 121Q0 134 26 121L181 40Q193.5 33.5 193.5 27V0Z" fill="url(#side)" stroke="url(#light)"/>
+    <use href="#rim" y="23" stroke="#eafaff" fill="none" opacity=".4"/>
+    <use href="#rim" y="4" stroke="#eafaff" fill="none" opacity=".5"/>
+    <use href="#face" fill="url(#glass)" stroke="#7297ff" stroke-width="8" filter="url(#blur)"/>
+    <use href="#face" fill="url(#glass)" stroke="url(#light)" stroke-width="2"/>
+    <use href="#face" transform="scale(.965)" fill="none" stroke="#cce7ff" opacity=".55"/>
+    <use href="#rim" stroke="#eaffff" stroke-width="2" fill="none"/>
+  </g>
+  <g id="layer">
+    <use href="#plate"/>
+    <use href="#face" transform="scale(.9)" fill="#10264a"/>
+    <ellipse rx="178" ry="87" fill="url(#core)" filter="url(#blur)"/>
+    <use href="#face" transform="scale(.73)" fill="#22dfcc" stroke="#fff" stroke-width="9" filter="url(#blur)"/>
+    <use href="#face" transform="scale(.72)" fill="#b6fff8" stroke="white" stroke-width="3"/>
+  </g>
+  <g id="dot">
+    <circle r="9" fill="#22dfcc" filter="url(#blur)"/><circle r="3.2" fill="#eafaff" stroke="#22dfcc"/>
+  </g>
+  <g id="wire">
+    <path d="M345 330 204 403H101L0 456M345 370 194 449H136L30 504M330 291 190 218H94L8 173M330 249 202 182V135L90 77M370 408 244 474V510L130 570" fill="none" stroke="#508aff" stroke-width="1.4"/>
+    <use href="#dot" x="204" y="403"/><use href="#dot" x="136" y="449"/><use href="#dot" x="190" y="218"/><use href="#dot" x="202" y="135"/><use href="#dot" x="244" y="510"/>
+  </g>
+  <image id="logo" width="114" height="99.394" x="-57" y="-49.697" href="data:image/svg+xml;base64,{{symbol}}"/>
+</defs>
+<ellipse cx="450" cy="300" rx="445" ry="300" fill="url(#ambient)"/>
+<g mask="url(#edge)">
+  <rect width="900" height="600" fill="url(#grid)"/>
+  <use href="#wire"/><use href="#wire" transform="translate(900 -26) scale(-1 1)"/>
+</g>
+<g transform="translate(450 187)">
+  <use href="#layer" y="192"/>
+  <use href="#layer" y="96"/>
+  <use href="#plate"/>
+  <use href="#face" fill="url(#grid)" opacity=".45"/>
+  <use href="#face" transform="scale(.975)" fill="none" stroke="#e6f3ff" opacity=".5"/>
+  <use href="#logo" fill="white" transform="matrix(1 -.52 1 .52 0 0)" filter="url(#blur)" opacity=".52"/>
+  <use href="#logo" fill="#f6fcff" transform="matrix(1 -.52 1 .52 0 0)"/>
+</g>
+</svg>

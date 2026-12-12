@@ -1,0 +1,3 @@
+[workspace]
+members = ["apps/accord360-api"]
+resolver = "3"

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+  Auth360|Relay360|Agent360) product=$1 ;;
+  *) echo "Usage: scripts/export-interest Auth360|Relay360|Agent360" >&2; exit 2 ;;
+esac
+cd "$(dirname "$0")/.."
+umask 077
+mkdir -p exports
+file=$(mktemp "exports/$product.XXXXXXXX")
+trap 'rm -f "$file"' EXIT
+docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U accord -c "
+ COPY (SELECT email,product,locale,consented_at,consent_version
+ FROM product_interest WHERE product='$product' ORDER BY consented_at,email)
+ TO STDOUT WITH CSV HEADER" > "$file"
+mv "$file" "$file.csv"
+echo "$file.csv"

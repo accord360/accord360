@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "summary": "Manage customer sign-up, sign-in, and sessions across your applications.",
+    "title": "Auth360",
+    "label": "Customer identity",
+    "description": "Set up hosted sign-in for your app, manage customer directories, and control access to APIs with scopes. Personal and team workspaces keep projects separate."
+  },
+  "email": {
+    "summary": "Send transactional emails and track delivery status from a single API.",
+    "title": "Relay360",
+    "label": "Internal email service",
+    "description": "Accord360 applications use Relay360 for password resets, receipts, and account notifications. The service queues text and HTML email and lets each application check the status of its messages."
+  },
+  "agents": {
+    "summary": "Build and run stateful AI agents and workflows in Rust.",
+    "title": "Agent360",
+    "label": "In development",
+    "description": "Agent360 is a Rust toolkit for defining agents and their tools in code. The early SDK includes runnable examples. A desktop studio for inspecting workflows is planned."
+  },
+  "about": {
+    "title": "About Accord360",
+    "label": "Accord360",
+    "description": "We build tools for developers working on customer-facing apps. Auth360 handles customer identity, Relay360 powers our internal email, and Agent360 is our emerging toolkit for AI workflows."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "label": "Accord360",
+    "description": "Have a question about a product or its availability? Email us with the product name and a little about what you’re building."
+  }
+}

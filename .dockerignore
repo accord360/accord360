@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/.pnpm-store
+**/dist
+**/.output
+**/.tanstack
+target
+**/.env*
+**/.DS_Store
+exports

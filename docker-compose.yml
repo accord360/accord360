@@ -1,0 +1,39 @@
+services:
+  accord360-web:
+    environment:
+      API_ORIGIN: http://accord360-api:3001
+    build:
+      context: .
+      dockerfile: apps/accord360-web/Dockerfile
+      secrets: [npmrc]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+  accord360-api:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+    environment:
+      DATABASE_URL: postgres://accord:localdev@postgres/accord
+    build:
+      context: .
+      dockerfile: apps/accord360-api/Dockerfile
+    ports:
+      - "127.0.0.1:${API_PORT:-3001}:3001"
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: accord
+      POSTGRES_PASSWORD: localdev
+    volumes:
+      - contacts:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U accord -d accord"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  contacts:
+secrets:
+  npmrc:
+    file: ${NPM_CONFIG_USERCONFIG:-${HOME}/.npmrc}
