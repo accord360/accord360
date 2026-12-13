@@ -20,8 +20,8 @@ export function Footer() {
           <div>
             <b>{t("Products", "उत्पाद")}</b>
             {productTopics.map((topic) => (
-              <a key={topic} href={productUrl(topic) ?? "/#" + details[topic].title}>
-                {details[topic].title} {productUrl(topic) && <ArrowUpRight aria-hidden />}
+              <a key={topic} href={productUrl(topic) ?? (topic === "email" ? details.email.landingUrl : "/#" + details[topic].title)}>
+                {details[topic].title} {(productUrl(topic) || topic === "email") && <ArrowUpRight aria-hidden />}
               </a>
             ))}
           </div>

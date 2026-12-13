@@ -1,35 +1,42 @@
+import { Button, HeaderActions, useTheme } from "@accord360/ui";
 import { LanguageSwitcher } from "@accord360/ui/language-switcher";
+import { Monitor } from "lucide-react";
+import { type ReactNode, useContext } from "react";
 import { AppearanceControls } from "./appearance-controls";
-import { useContext } from "react";
 import { Language, useCopy } from "./locale";
 
-export function Appearance() {
+export function Appearance({ action }: { action?: ReactNode }) {
   const { locale, change } = useContext(Language);
   const { t } = useCopy();
+  const { theme, setTheme } = useTheme();
+  const systemLabel = t("Use system appearance", "डिवाइस की थीम अपनाएँ");
   return (
-    <div className="flex items-center gap-2">
-      <LanguageSwitcher
-        label={t("Language", "भाषा")}
-        value={locale}
-        onValueChange={change}
-        options={[
-          { value: "en", label: "English", lang: "en" },
-          { value: "hi", label: "हिन्दी", lang: "hi" },
-        ]}
-      />
-      <AppearanceControls
-        labels={{
-          appearance: t("Appearance", "दिखावट"),
-          dark: t("Dark mode", "डार्क मोड"),
-          accent: t("Accent", "मुख्य रंग"),
-          colors: {
-            emerald: t("Emerald", "पन्ना"),
-            indigo: t("Indigo", "नील"),
-            amber: t("Amber", "अंबर"),
-            slate: t("Slate", "स्लेटी"),
-          },
-        }}
-      />
-    </div>
+    <HeaderActions
+      language={
+        <LanguageSwitcher
+          label={t("Language", "भाषा")}
+          value={locale}
+          onValueChange={change}
+          options={[
+            { value: "en", label: "English", lang: "en" },
+            { value: "hi", label: "हिन्दी", lang: "hi" },
+          ]}
+        />
+      }
+      appearance={<AppearanceControls />}
+      system={
+        <Button
+          variant="ghost"
+          type="button"
+          aria-pressed={theme === "system"}
+          aria-label={systemLabel}
+          title={systemLabel}
+          onClick={() => setTheme("system")}
+        >
+          <Monitor size={16} aria-hidden="true" />
+        </Button>
+      }
+      action={action}
+    />
   );
 }

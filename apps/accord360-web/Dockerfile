@@ -3,7 +3,6 @@ WORKDIR /app
 RUN npm install -g pnpm@10.33.0
 COPY .npmrc package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/accord360-web/package.json apps/accord360-web/
-COPY apps/accord360-web/vendor/accord360-ui-0.7.0.tgz apps/accord360-web/vendor/
 COPY packages/catalog/package.json packages/catalog/
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true pnpm install --frozen-lockfile
 COPY packages/catalog packages/catalog

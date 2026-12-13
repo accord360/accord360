@@ -1,6 +1,6 @@
 import { ProductNetwork } from "../product-network";
 import { Brand, ProductMark } from "../brand";
-import { productUrl } from "@accord360/catalog";
+import { details as catalog, productUrl } from "@accord360/catalog";
 import { Appearance } from "../appearance";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -27,12 +27,9 @@ function Home() {
             <a href="#products">{t("Products", "उत्पाद")}</a>
             <a href="#about">{t("About", "हमारे बारे में")}</a>
           </nav>
-          <div className="actions flex items-center gap-3">
-            <Appearance />
-            <a href="/contact" className="contact">
-              {t("Get in touch", "संपर्क करें")} <ArrowUpRight />
-            </a>
-          </div>
+          <Appearance
+            action={<a href="/contact">{t("Get in touch", "संपर्क करें")}</a>}
+          />
         </div>
       </header>
       <main className="wrap">
@@ -153,6 +150,11 @@ function Home() {
                     </div>
                   ))}
                 </dl>
+                {topic === "email" && (
+                  <a href={catalog.email.landingUrl} className="learn">
+                    {t("Explore Relay360", "Relay360 के बारे में जानें")} <ArrowUpRight />
+                  </a>
+                )}
                 <a href={url ?? "/interest?product=" + info.title} className="learn">
                   {url
                     ? t(`Open ${info.title}`, `${info.title} खोलें`)

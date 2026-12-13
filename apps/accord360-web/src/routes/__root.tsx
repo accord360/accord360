@@ -57,7 +57,15 @@ function Document({ children }: { children: React.ReactNode }) {
         <Language.Provider value={{ locale, change }}>
           <I18nProvider
             locale={locale}
-            messages={locale === "hi" ? { close: "बंद करें" } : {}}
+            messages={locale === "hi" ? {
+              close: "बंद करें",
+              "appearance.darkMode": "डार्क मोड",
+              "appearance.accent": "मुख्य रंग",
+              "palette.emerald": "पन्ना",
+              "palette.indigo": "नील और सियान",
+              "palette.amber": "अंबर",
+              "palette.slate": "स्लेटी",
+            } : {}}
           >
             <ThemeRoot data-product-ui=""
               className="min-h-screen overflow-x-clip"

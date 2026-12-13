@@ -9,6 +9,7 @@
   "email": {
     "summary": "Send transactional emails and track delivery status from a single API.",
     "title": "Relay360",
+    "landingUrl": "https://relay360cloud.com/",
     "label": "Internal email service",
     "description": "Accord360 applications use Relay360 for password resets, receipts, and account notifications. The service queues text and HTML email and lets each application check the status of its messages."
   },
