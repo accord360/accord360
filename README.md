@@ -24,7 +24,7 @@ Run `pnpm build`, `pnpm typecheck`, and `cargo test --locked` to verify changes.
 
 ## Shared UI and contact
 
-The web app installs `@accord360/ui` directly from GitHub Packages. Configure read access to the package in your user `~/.npmrc`. Compose mounts this file only during the dependency install as a BuildKit secret. The web build uses the repository’s `brand/accord360` folder for the official logos, favicon and web manifest.
+The web app pins the local `@accord360/ui` release in `apps/accord360-web/vendor/accord360-ui-0.7.0.tgz`. It ships the Accord360 palette, variable Inter and Noto Sans Devanagari fonts, and Motion helpers. To update it, run `pnpm verify:package` in the sibling `accord360-ui` checkout, copy the verified versioned archive from `artifacts/`, update the web manifest and Dockerfile, then refresh the pnpm lockfile. Compose keeps the existing npm configuration in a BuildKit secret. The web build uses the repository’s `brand/accord360` folder for the official logos, favicon and web manifest.
 
 The [contact page](http://localhost:3000/contact) forwards JSON to Axum at POST /v1/contact. PostgreSQL stores submissions in the inquiries table on the contacts volume. Compose credentials are for local development only. Each saved inquiry queues a receipt and an admin@accord360cloud.com notification in the same transaction. Before public deployment, configure private credentials, abuse protection and a retention policy.
 

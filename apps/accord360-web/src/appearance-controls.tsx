@@ -4,6 +4,7 @@ import {
   PopoverContent,
   usePalette,
   useTheme,
+  useDarkArtwork,
   useThemeAttributes,
 } from "@accord360/ui";
 import { Palette, ChevronDown } from "lucide-react";
@@ -18,7 +19,8 @@ export function AppearanceControls({
     colors: Record<string, string>;
   };
 }) {
-  const { theme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
+  const dark = useDarkArtwork();
   const { palette, setPalette, palettes } = usePalette();
   const attrs = useThemeAttributes();
   return (
@@ -44,8 +46,8 @@ export function AppearanceControls({
             type="button"
             role="switch"
             aria-label={labels.dark}
-            aria-checked={theme === "dark"}
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-checked={dark}
+            onClick={() => setTheme(dark ? "light" : "dark")}
           >
             <span />
           </button>

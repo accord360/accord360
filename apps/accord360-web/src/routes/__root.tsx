@@ -59,7 +59,7 @@ function Document({ children }: { children: React.ReactNode }) {
             locale={locale}
             messages={locale === "hi" ? { close: "बंद करें" } : {}}
           >
-            <ThemeRoot
+            <ThemeRoot data-product-ui=""
               className="min-h-screen overflow-x-clip"
               defaultTheme="dark"
               palettes={palettes} defaultPalette="accord360"

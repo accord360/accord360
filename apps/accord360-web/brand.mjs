@@ -7,6 +7,12 @@ for (const file of ["apple-touch-icon.png", "site.webmanifest", "icon-192.png", 
   copyFileSync(`${source}/Web/${file}`, `${output}/${file}`);
 }
 for (const variant of ["color", "dark-background"]) {
+  for (const product of ["auth360", "relay360", "agent360"]) {
+    copyFileSync(
+      `${source}/subbrands/${product}/Logos/${variant}-symbol.svg`,
+      `${output}/${product}-${variant}-symbol.svg`,
+    );
+  }
   const file = variant + "-horizontal.svg";
   const logo = readFileSync(`${source}/Logos/${file}`, "utf8");
   writeFileSync(`${output}/${file}`, logo);
