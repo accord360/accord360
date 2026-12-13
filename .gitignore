@@ -8,3 +8,5 @@ target/
 /exports/
 /apps/accord360-web/public/brand/
 /apps/accord360-web/public/favicon.ico
+
+/.env

@@ -11,7 +11,7 @@ export function useCopy() {
     details: locale === "hi" ? hindi : details,
   };
 }
-const hindi: typeof details = {
+const hindi: { [K in keyof typeof details]: Omit<(typeof details)[K], "publicUrl"> } = {
   identity: {
     title: "Auth360",
     label: "ग्राहक पहचान",

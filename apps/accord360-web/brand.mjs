@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const source = "../../assets";
+const source = "../../brand/accord360";
 const output = "public/brand";
 mkdirSync(output, { recursive: true });
 for (const file of ["apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "maskable.png"]) {

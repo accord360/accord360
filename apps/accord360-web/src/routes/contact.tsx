@@ -1,9 +1,9 @@
 import {Brand} from "../brand";
-import { useCopy } from "../locale";
+import { Language, useCopy } from "../locale";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button, Input, Label, Textarea } from "@accord360/ui";
 import { ArrowLeft, ArrowRight, CircleCheck } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useContext, useState, type FormEvent } from "react";
 import { Appearance } from "../appearance";
 
 const choices = ["Accord360", "Auth360", "Relay360", "Agent360"];
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 function Contact() {
+  const { locale } = useContext(Language);
   const { t } = useCopy();
   const { product } = Route.useSearch();
   const [state, set] = useState("idle");
@@ -29,7 +30,7 @@ function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, locale }),
       });
       set(
         response.status === 201

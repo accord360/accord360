@@ -7,9 +7,9 @@ COPY packages/catalog/package.json packages/catalog/
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true pnpm install --frozen-lockfile
 COPY packages/catalog packages/catalog
 COPY apps/accord360-web apps/accord360-web
-COPY assets/Web assets/Web
-COPY assets/Logos/*-horizontal.svg assets/Logos/*-symbol.svg assets/Logos/transparent-32.png assets/Logos/
-COPY assets/Brand/social-preview.png assets/Brand/
+COPY brand/accord360/Web brand/accord360/Web
+COPY brand/accord360/Logos/*-horizontal.svg brand/accord360/Logos/*-symbol.svg brand/accord360/Logos/transparent-32.png brand/accord360/Logos/
+COPY brand/accord360/Brand/social-preview.png brand/accord360/Brand/
 RUN pnpm build
 
 FROM node:24-slim

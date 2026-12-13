@@ -1,0 +1,16 @@
+{
+  "senders": [
+    {
+      "tenant": "local",
+      "id": "local-email",
+      "verified": true,
+      "provider": {
+        "type": "smtp",
+        "host": "mailpit",
+        "port": 1025,
+        "from": "accord360@example.test",
+        "tls": "none"
+      }
+    }
+  ]
+}

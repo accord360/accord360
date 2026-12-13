@@ -1,0 +1,61 @@
+services:
+  accord360-api:
+    environment:
+      RELAY360_ENDPOINT: http://relay360:8080
+      RELAY360_LOCAL: "true"
+      RELAY360_SENDER_ID: local-email
+      RELAY360_SERVICE_KEY_FILE: /run/secrets/relay_key
+    secrets: [relay_key]
+    networks: [default, mail]
+    depends_on:
+      relay360:
+        condition: service_healthy
+  relay360:
+    image: relay360-api:latest
+    pull_policy: never
+    networks: [mail]
+    depends_on:
+      maildb:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      RELAY360_BIND: 0.0.0.0:8080
+      RELAY360_API_KEY: ${ACCORD_LOCAL_MAIL_KEY:?Run scripts/setup-local-mail}
+      RELAY360_TENANT: local
+      RELAY360_DATABASE_URL: postgres://relay:localdev@maildb/relay?sslmode=disable
+      RELAY360_DELIVERY_MODE: live
+      RELAY360_DELIVERY_CONFIG: /etc/relay360/bootstrap.json
+    volumes:
+      - ./deploy/local-mail.json:/etc/relay360/bootstrap.json:ro
+    healthcheck:
+      test: ["CMD", "relay360-api", "--healthcheck"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  maildb:
+    image: postgres:16-alpine
+    networks: [mail]
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: localdev
+    volumes:
+      - maildata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "relay"]
+      interval: 2s
+      retries: 15
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    networks: [mail, inbox]
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+networks:
+  mail:
+    internal: true
+  inbox:
+volumes:
+  maildata:
+secrets:
+  relay_key:
+    environment: ACCORD_LOCAL_MAIL_KEY

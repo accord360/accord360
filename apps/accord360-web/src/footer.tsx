@@ -1,4 +1,5 @@
-import {Brand} from "./brand";
+import { productTopics, productUrl, details } from "@accord360/catalog";
+import { Brand } from "./brand";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useCopy } from "./locale";
 export function Footer() {
@@ -18,9 +19,9 @@ export function Footer() {
           </div>
           <div>
             <b>{t("Products", "उत्पाद")}</b>
-            {["Auth360", "Relay360", "Agent360"].map((name) => (
-              <a key={name} href={"/#" + name}>
-                {name}
+            {productTopics.map((topic) => (
+              <a key={topic} href={productUrl(topic) ?? "/#" + details[topic].title}>
+                {details[topic].title} {productUrl(topic) && <ArrowUpRight aria-hidden />}
               </a>
             ))}
           </div>

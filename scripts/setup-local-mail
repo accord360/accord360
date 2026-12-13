@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+umask 077
+if [ ! -e .env ]; then
+  key=$(openssl rand -hex 32)
+  printf 'COMPOSE_FILE=docker-compose.yml:docker-compose.mail.yml\nACCORD_LOCAL_MAIL_KEY=%s\n' "$key" > .env
+elif ! grep -q '^ACCORD_LOCAL_MAIL_KEY=' .env || ! grep -q '^COMPOSE_FILE=.*docker-compose.mail.yml' .env; then
+  echo 'Existing .env preserved. Add the mail Compose file and ACCORD_LOCAL_MAIL_KEY manually.' >&2
+  exit 1
+fi
+docker compose config -q
+docker compose up -d --build --wait

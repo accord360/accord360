@@ -2,6 +2,7 @@
   "identity": {
     "summary": "Manage customer sign-up, sign-in, and sessions across your applications.",
     "title": "Auth360",
+    "publicUrl": "https://auth360cloud.com/",
     "label": "Customer identity",
     "description": "Set up hosted sign-in for your app, manage customer directories, and control access to APIs with scopes. Personal and team workspaces keep projects separate."
   },

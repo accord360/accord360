@@ -1,4 +1,5 @@
-import {Brand} from "../brand";
+import { Brand } from "../brand";
+import { productUrl } from "@accord360/catalog";
 import { Appearance } from "../appearance";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Bot, Send, ShieldCheck } from "lucide-react";
@@ -64,17 +65,21 @@ function Home() {
             {products.map(([topic, color, Icon]) => (
               <a
                 key={topic}
-                href={"#" + details[topic].title}
+                href={productUrl(topic) ?? "#" + details[topic].title}
                 className={"card " + color}
               >
-                <Status live={topic === "identity"} />
+                <Status live={Boolean(productUrl(topic))} />
                 <span className="icon">
                   <Icon />
                 </span>
                 <strong>{details[topic].title}</strong>
                 <span>{details[topic].summary}</span>
                 <b className="learn">
-                  {t("Learn more", "और जानें")} <ArrowDown />
+                  {productUrl(topic) ? (
+                    <>{t(`Open ${details[topic].title}`, `${details[topic].title} खोलें`)} <ArrowUpRight /></>
+                  ) : (
+                    <>{t("Learn more", "और जानें")} <ArrowDown /></>
+                  )}
                 </b>
               </a>
             ))}
@@ -83,6 +88,7 @@ function Home() {
 
         {products.map(([topic, color, Icon], index) => {
           const info = details[topic];
+          const url = productUrl(topic);
           const preview = [
             {
               icon: LockKeyhole,
@@ -121,13 +127,15 @@ function Home() {
               <div>
                 <div className="flex items-center gap-3">
                   <Icon />
-                  <Status live={topic === "identity"} />
+                  <Status live={Boolean(url)} />
                 </div>
                 <h2>{info.title}</h2>
                 <h3>{info.label}</h3>
                 <p>{info.description}</p>
-                <a href={"/interest?product=" + info.title} className="learn">
-                  {t("Register interest", "रुचि दर्ज करें")} <ArrowUpRight />
+                <a href={url ?? "/interest?product=" + info.title} className="learn">
+                  {url
+                    ? t(`Open ${info.title}`, `${info.title} खोलें`)
+                    : t("Register interest", "रुचि दर्ज करें")} <ArrowUpRight />
                 </a>
               </div>
               <div className="sample">
